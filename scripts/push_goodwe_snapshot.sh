@@ -107,6 +107,15 @@ for vb in "polar pv_heatmap_potential_norm" "cart pv_cosaoi_potential_norm" "ela
         done
     done
 done
+# Potential (lines) vs actual (bars) daily yield over the year; same chart as the local almanac.
+if /usr/bin/python3 /home/gareth/goodwe_solar/potential_yield.py --out-prefix "$LOG.potential_yield" >/dev/null 2>&1 \
+        && cp "$LOG.potential_yield.png" "$REPO/data/potential_yield.png"; then
+    echo "Potential yield chart: ok"
+    PV_PNGS="$PV_PNGS data/potential_yield.png"
+else
+    echo "WARNING: potential yield chart render failed"
+fi
+
 if ! git diff --quiet -- data/goodwe_rollup_snapshot.csv data/ice_fuel_archive.csv || [ -n "$(git status --porcelain -- $PV_PNGS)" ]; then
     git add data/goodwe_rollup_snapshot.csv data/ice_fuel_archive.csv $PV_PNGS
     if git commit -m "Update goodwe rollup snapshot and PV heatmaps" 2>&1 && git push 2>&1; then
