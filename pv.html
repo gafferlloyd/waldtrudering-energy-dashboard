@@ -246,9 +246,9 @@
 <header>
   <h1 data-i18n="site_title">81827 Waldtrudering Energy Dashboard</h1>
   <span class="meta" data-i18n-tpl="meter_through" data-date="09 Dec 2026">Meter through 09 Dec 2026</span>
-  <span class="meta" data-i18n-tpl="weather_through" data-date="08 Dec 2026">Weather through 08 Dec 2026</span>
+  <span class="meta" data-i18n-tpl="weather_through" data-date="09 Dec 2026">Weather through 09 Dec 2026</span>
   <div class="header-right">
-    <span class="meta" data-i18n-tpl="built_at" data-time="2026-12-09 23:22 UTC">Built 2026-12-09 23:22 UTC</span>
+    <span class="meta" data-i18n-tpl="built_at" data-time="2026-12-10 16:23 UTC">Built 2026-12-10 16:23 UTC</span>
     <div class="page-nav">
       <a href="index.html" class="" data-i18n="nav_energy">Energy</a>
       <a href="weather.html" class="" data-i18n="nav_weather">Weather</a>
@@ -353,6 +353,10 @@
     }));
     pvRedraw();   // sets the initial disabled state of the contour button
   </script>
+  <div class="pv-heat" style="margin-top:24px;">
+    <img class="wide" src="potential_yield.png" alt="Potential daily yield (7 and 10 kW caps) and actual daily output vs day of year">
+    <p class="ctl-label" data-i18n="pv_yield_note" style="margin-top:8px;">Lines: potential daily yield from measured maximum output, capped at 7 and 10 kW. Bars: actual PV output per day.</p>
+  </div>
   
 
   <div class="chart-grid">
@@ -480,7 +484,7 @@
       site_title: "81827 Waldtrudering Energy Dashboard",
       meter_through: "Meter through", weather_through: "Weather through", built_at: "Built",
       nav_energy: "Energy", nav_weather: "Weather", nav_pv: "PV Output",
-      pv_view_label: "View", pv_view_polar: "Polar", pv_view_cart: "AOI", pv_view_elaz: "El/Az", pv_view_potential: "Potential", pv_scale_label: "Scale", pv_contour_label: "Contours", pv_contour_btn: "1 kW lines", pv_norm_btn: "÷ cos(AOI)",
+      pv_view_label: "View", pv_view_polar: "Polar", pv_view_cart: "AOI", pv_view_elaz: "El/Az", pv_view_potential: "Potential", pv_scale_label: "Scale", pv_contour_label: "Contours", pv_contour_btn: "1 kW lines", pv_norm_btn: "÷ cos(AOI)", pv_yield_note: "Lines: potential daily yield from measured maximum output, capped at 7 and 10 kW. Bars: actual PV output per day.",
       records_record_current: "record (current)",
       records_legend_parameter: "Parameter", records_legend_streak: "streak", records_legend_annual: "annual",
       records_tag_min: "min", records_tag_curr: "curr", records_tag_max: "max",
@@ -524,7 +528,7 @@
       site_title: "81827 Waldtrudering Energie-Dashboard",
       meter_through: "Zähler bis", weather_through: "Wetter bis", built_at: "Erstellt",
       nav_energy: "Energie", nav_weather: "Wetter", nav_pv: "PV-Leistung",
-      pv_view_label: "Ansicht", pv_view_polar: "Polar", pv_view_cart: "AOI", pv_view_elaz: "Elev./Azim.", pv_view_potential: "Potenzial", pv_scale_label: "Skala", pv_contour_label: "Konturen", pv_contour_btn: "1-kW-Linien", pv_norm_btn: "÷ cos(AOI)",
+      pv_view_label: "Ansicht", pv_view_polar: "Polar", pv_view_cart: "AOI", pv_view_elaz: "Elev./Azim.", pv_view_potential: "Potenzial", pv_scale_label: "Skala", pv_contour_label: "Konturen", pv_contour_btn: "1-kW-Linien", pv_norm_btn: "÷ cos(AOI)", pv_yield_note: "Linien: potenzieller Tagesertrag aus der gemessenen Maximalleistung, begrenzt auf 7 und 10 kW. Balken: tatsächlicher PV-Ertrag pro Tag.",
       records_record_current: "Rekord (aktuell)",
       records_legend_parameter: "Parameter", records_legend_streak: "Serie", records_legend_annual: "jährlich",
       records_tag_min: "min", records_tag_curr: "akt", records_tag_max: "max",
@@ -568,7 +572,7 @@
       site_title: "81827 Waldtrudering Dashboard Energetico",
       meter_through: "Contatori al", weather_through: "Meteo al", built_at: "Creato",
       nav_energy: "Energia", nav_weather: "Meteo", nav_pv: "Produzione FV",
-      pv_view_label: "Vista", pv_view_polar: "Polare", pv_view_cart: "AOI", pv_view_elaz: "El/Az", pv_view_potential: "Potenziale", pv_scale_label: "Scala", pv_contour_label: "Contorni", pv_contour_btn: "Linee da 1 kW", pv_norm_btn: "÷ cos(AOI)",
+      pv_view_label: "Vista", pv_view_polar: "Polare", pv_view_cart: "AOI", pv_view_elaz: "El/Az", pv_view_potential: "Potenziale", pv_scale_label: "Scala", pv_contour_label: "Contorni", pv_contour_btn: "Linee da 1 kW", pv_norm_btn: "÷ cos(AOI)", pv_yield_note: "Linee: resa giornaliera potenziale dalla potenza massima misurata, limitata a 7 e 10 kW. Barre: produzione FV effettiva per giorno.",
       records_record_current: "record (attuale)",
       records_legend_parameter: "Parametro", records_legend_streak: "serie", records_legend_annual: "annuale",
       records_tag_min: "min", records_tag_curr: "att", records_tag_max: "max",
