@@ -116,6 +116,27 @@ else
     echo "WARNING: potential yield chart render failed"
 fi
 
+# UTC time vs date view: measured (7/10 kW), potential (with/without contours), potential / cos(AOI).
+render_time() {   # $1 = output name, rest = pv_heatmap.py options
+    local name=$1; shift
+    if /usr/bin/python3 /home/gareth/goodwe_solar/pv_heatmap.py --view time "$@" --out "$REPO/data/$name.png" >/dev/null 2>&1; then
+        echo "Heatmap $name: ok"
+    else
+        echo "WARNING: heatmap $name render failed"
+    fi
+    PV_PNGS="$PV_PNGS data/$name.png"
+}
+for w in all 3y 1y; do
+    for cs in "10000 " "7000 _7kw"; do
+        set -- $cs; cap=$1; suffix=$2
+        render_time "pv_time_${w}${suffix}" --window "$w" --cap "$cap"
+        render_time "pv_time_potential_${w}${suffix}" --window "$w" --cap "$cap" --potential
+        render_time "pv_time_potential_${w}${suffix}_contours" --window "$w" --cap "$cap" --potential --contours
+    done
+    render_time "pv_time_potential_norm_${w}" --window "$w" --potential --norm
+    render_time "pv_time_potential_norm_${w}_contours" --window "$w" --potential --norm --contours
+done
+
 if ! git diff --quiet -- data/goodwe_rollup_snapshot.csv data/ice_fuel_archive.csv || [ -n "$(git status --porcelain -- $PV_PNGS)" ]; then
     git add data/goodwe_rollup_snapshot.csv data/ice_fuel_archive.csv $PV_PNGS
     if git commit -m "Update goodwe rollup snapshot and PV heatmaps" 2>&1 && git push 2>&1; then
